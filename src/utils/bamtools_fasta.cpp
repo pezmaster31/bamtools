@@ -158,7 +158,7 @@ bool Fasta::FastaPrivate::CreateIndex(const std::string& indexFilename)
     }
 
     // read in first line of sequence
-    char c = fgetc(Stream);
+    int c = fgetc(Stream);
     while ((c >= 0) && (c != '\n')) {
         ++byteLength;
         if (std::isgraph(c)) {
@@ -396,7 +396,7 @@ bool Fasta::FastaPrivate::GetNextSequence(std::string& sequence)
     std::ostringstream seqBuffer;
     while (true) {
 
-        char ch = fgetc(Stream);
+        int ch = fgetc(Stream);
         ungetc(ch, Stream);
         if ((ch == '>') || feof(Stream)) {
             break;
@@ -541,7 +541,7 @@ bool Fasta::FastaPrivate::LoadIndexData()
     std::stringstream indexBuffer;
     while (true) {
 
-        char c = fgetc(IndexStream);
+        int c = fgetc(IndexStream);
         if ((c == '\n') || feof(IndexStream)) {
             break;
         }
